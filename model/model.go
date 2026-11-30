@@ -3,6 +3,7 @@ package model
 import (
 	"context"
 	"log"
+	"path"
 
 	"github.com/hc-psl-cs-group/backend/config"
 	"gorm.io/driver/sqlite"
@@ -27,12 +28,11 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 		}
 	}
 
-	db, err := gorm.Open(sqlite.Open("db.db"), &gormConf)
+	db, err := gorm.Open(sqlite.Open(path.Join((*conf).DataDir, "db.db")), &gormConf)
 	if err != nil {
 		log.Fatal("[DB] Failed to connect to DB with error", err)
 	}
 
-	// FIXME: Only used if using sqlite db
 	db.Exec("PRAGMA foreign_keys = ON")
 
 	db.AutoMigrate(&User{})
@@ -44,11 +44,3 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 		Config: conf,
 	}
 }
-
-// func dereferenceOrDefault[T any](val *T, defaultValue T) T {
-// 	if val != nil {
-// 		return *val
-// 	} else {
-// 		return defaultValue
-// 	}
-// }

@@ -3,6 +3,11 @@ package config
 import "github.com/TwiN/logr"
 
 func checkConfig(conf *Config) {
+	if (*conf).DataDir == "" {
+		logr.Warn("Data Directory not configured, falling back to default (local folder)")
+		(*conf).DataDir = ""
+	}
+
 	if (*conf).Urls.BackendURL == "" {
 		logr.Warn("Backend URL was not configured, falling back to localhost")
 		(*conf).Urls.BackendURL = "http://localhost:8080"

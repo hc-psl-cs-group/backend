@@ -16,6 +16,7 @@ type ApplicationUrls struct {
 
 type Config struct {
 	Urls        ApplicationUrls `json:"urls"`
+	DataDir     string          `json:"dataDir"`
 	TestingMode bool
 }
 

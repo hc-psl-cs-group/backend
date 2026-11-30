@@ -32,9 +32,14 @@
                 "frontendURL",
                 "backendURL"
             ]
+        },
+        "dataDir": {
+            "type": "string",
+            "description": "The directory to store data (such as the sqlite db) in"
         }
     },
     "required": [
         "urls"
-    ]
+    ],
+    "additionalProperties": false
 }
