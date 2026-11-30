@@ -1,6 +1,6 @@
 module github.com/hc-psl-cs-group/backend
 
-go 1.26.3
+go 1.26.10
 
 require (
 	github.com/TwiN/logr v0.3.1
