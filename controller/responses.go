@@ -2,7 +2,6 @@ package controller
 
 import (
 	"errors"
-	"fmt"
 
 	"github.com/TwiN/logr"
 	"github.com/gin-contrib/sessions"
@@ -27,7 +26,7 @@ func (m *Controller) RecordResponse(c *gin.Context) {
 	var req model.RecordResponseRequest
 	err := c.BindJSON(&req)
 	if err != nil {
-		logr.Debug(fmt.Sprint("Failed to parse body to record response, error: ", err))
+		logr.Debugf("Failed to parse body to record response, error: %v", err)
 		c.AbortWithStatus(400)
 		return
 	}
@@ -42,7 +41,7 @@ func (m *Controller) RecordResponse(c *gin.Context) {
 	if ok {
 		c.JSON(204, nil)
 	} else {
-		httputil.NewError(c, 500, errors.New("ERR_CREATE_ASSET"))
+		httputil.NewError(c, 500, errors.New("ERR_STORE_USER_ANSWER"))
 		c.Abort()
 	}
 }

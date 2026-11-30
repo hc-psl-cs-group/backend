@@ -33,6 +33,9 @@ import (
 // @tag.name responses
 // @tag.description Responses logging
 //
+// @tag.name users
+// @tag.description User operations
+//
 // @BasePath  /
 func main() {
 	logr.SetThreshold(logr.LevelDebug)
