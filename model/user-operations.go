@@ -15,6 +15,15 @@ func (db *DBConnector) GetUserByOIDCUserID(userid string) (User, bool) {
 	}
 	return user, true
 }
+func (db *DBConnector) GetUser(uid uint) (User, bool) {
+	user, err := gorm.G[User](db.DB).Where("id = ?", uid).First(context.Background())
+	if err != nil {
+		return User{
+			Uid: "",
+		}, false
+	}
+	return user, true
+}
 
 func (db *DBConnector) UpdateOrCreateUser(userid string, username string, email string) uint {
 	user, exists := db.GetUserByOIDCUserID(userid)
@@ -24,6 +33,7 @@ func (db *DBConnector) UpdateOrCreateUser(userid string, username string, email 
 			Uid:      userid,
 			Email:    email,
 			Username: username,
+			Group:    "",
 		}
 		wasUpdated = true
 	} else {
@@ -42,5 +52,19 @@ func (db *DBConnector) UpdateOrCreateUser(userid string, username string, email 
 		return u.ID
 	} else {
 		return user.ID
+	}
+}
+
+func (db *DBConnector) UpdateUserGroup(uid uint, group string) bool {
+	user, exists := db.GetUser(uid)
+	if !exists {
+		return false
+	}
+	user.Group = group
+
+	if db.DB.Save(&user).Error != nil {
+		return false
+	} else {
+		return true
 	}
 }

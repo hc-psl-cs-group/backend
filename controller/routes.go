@@ -14,7 +14,11 @@ import (
 func (c *Controller) AddRoutes(r *gin.Engine) {
 	// Assets
 	responses := r.Group("/responses", oidclogin.EnsureLogin(false))
-	responses.PUT("/record")
+	responses.PUT("/record", c.RecordResponse)
+
+	users := r.Group("/user", oidclogin.EnsureLogin(false))
+	users.POST("/group", c.UpdateUserGroup)
+	users.GET("/group", c.GetUserGroup)
 
 	// ── Healthcheck ──────────────────────────────────────────────────
 	r.GET("/healthz", func(c *gin.Context) { c.JSON(200, gin.H{"status": true}) })
