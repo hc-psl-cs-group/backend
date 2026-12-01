@@ -35,3 +35,4 @@ go.work.sum
 
 docs/swagger.yaml
 docs/swagger.yml
+*.db
