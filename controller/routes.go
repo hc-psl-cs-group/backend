@@ -4,8 +4,7 @@ import (
 	"github.com/TwiN/logr"
 	"github.com/gin-gonic/gin"
 	"github.com/hc-psl-cs-group/backend/docs"
-
-	"github.com/janishutz/oidclogin"
+	"github.com/hc-psl-cs-group/backend/util"
 
 	swaggerfiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -13,13 +12,17 @@ import (
 
 func (c *Controller) AddRoutes(r *gin.Engine) {
 	// Assets
-	responses := r.Group("/responses", oidclogin.EnsureLogin(false))
+	responses := r.Group("/responses", util.AuthCheck)
 	responses.PUT("/record", c.RecordResponse)
 
-	users := r.Group("/user", oidclogin.EnsureLogin(false))
+	users := r.Group("/user", util.AuthCheck)
 	users.POST("/group", c.UpdateUserGroup)
 	users.GET("/group", c.GetUserGroup)
 	users.PUT("/log", c.StoreLogs)
+
+	auth := r.Group("/auth/v2")
+	auth.POST("/login", c.LoginUser)
+	auth.POST("/signup", c.SignupUser)
 
 	// ── Healthcheck ──────────────────────────────────────────────────
 	r.GET("/healthz", func(c *gin.Context) { c.JSON(200, gin.H{"status": true}) })

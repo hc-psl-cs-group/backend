@@ -11,7 +11,6 @@ import (
 	"github.com/hc-psl-cs-group/backend/controller"
 	"github.com/hc-psl-cs-group/backend/model"
 	"github.com/hc-psl-cs-group/backend/util"
-	"github.com/janishutz/oidclogin"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-contrib/sessions/memstore"
@@ -81,20 +80,12 @@ func main() {
 	// │               Routes, DB, Login               │
 	// └                                               ┘
 	db := model.Init(prod, &conf)
-	oidclogin.ConfigureFull(r, conf.Urls.BackendURL, conf.Urls.DefaultRedirect, func(userid, name, email string, c *gin.Context) {
-		uid := db.UpdateOrCreateUser(userid, name)
-		ses := sessions.Default(c)
-		ses.Set("userid", uid)
-		ses.Set("username", name)
-		ses.Set("email", email)
-		ses.Save()
-	}, true, nil, prod)
 
 	// Routes
 	c := controller.NewController(db)
 
 	if conf.TestingMode {
-		r.GET("/", oidclogin.EnsureLogin(false), func(c *gin.Context) {
+		r.GET("/", func(c *gin.Context) {
 			c.JSON(200, gin.H{"success": true})
 		})
 	} else {

@@ -6,47 +6,38 @@ import (
 	"gorm.io/gorm"
 )
 
-func (db *DBConnector) GetUserByOIDCUserID(userid string) (User, bool) {
-	user, err := gorm.G[User](db.DB).Where("uid = ?", userid).First(context.Background())
-	if err != nil {
-		return User{
-			Uid: userid,
-		}, false
-	}
-	return user, true
+func (db *DBConnector) GetUserByUsername(username string) (User, error) {
+	return gorm.G[User](db.DB).Where("username = ?", username).First(context.Background())
 }
 func (db *DBConnector) GetUser(uid uint) (User, bool) {
 	user, err := gorm.G[User](db.DB).Where("id = ?", uid).First(context.Background())
 	if err != nil {
-		return User{
-			Uid: "",
-		}, false
+		return User{}, false
 	}
 	return user, true
 }
 
-func (db *DBConnector) UpdateOrCreateUser(userid string, username string) uint {
-	user, exists := db.GetUserByOIDCUserID(userid)
-	wasUpdated := false
-	if !exists {
+func (db *DBConnector) CheckUserLogin(username string, pass string) (uint, bool) {
+	user, err := gorm.G[User](db.DB).Where("username = ? AND pass = ?", username, pass).First(ctx)
+	if err != nil {
+		return 0, false
+	} else {
+		return user.ID, true
+	}
+}
+
+func (db *DBConnector) CreateUser(username string, pass string) (uint, bool) {
+	user, exists := db.GetUserByUsername(username)
+	if exists != nil {
 		user = User{
-			Uid:      userid,
 			Username: username,
 			Group:    "",
 		}
-		wasUpdated = true
-	} else {
-		if user.Username != username {
-			user.Username = username
-			wasUpdated = true
-		}
-	}
-	if wasUpdated {
 		u := User{}
 		db.DB.Save(&user).First(&u)
-		return u.ID
+		return u.ID, true
 	} else {
-		return user.ID
+		return 0, false
 	}
 }
 
