@@ -73,3 +73,19 @@ func (m *Controller) SignupUser(c *gin.Context) {
 		c.AbortWithStatus(409)
 	}
 }
+
+// Request handler to logout current user
+//
+// @Summary 	Create a new user
+// @Description	Creates a new user with the provided creds
+// @Tags		auth
+// @Produce		json
+// @Param 		payload body UserLoginOrSignupRequest true "The user details"
+// @Success		201	{object}		nil
+// @Failure		401	{object}		nil
+// @Router		/auth/v2/logout [get]
+func (m *Controller) LogoutUser(c *gin.Context) {
+	ses := sessions.Default(c)
+	ses.Clear()
+	c.JSON(201, nil)
+}
