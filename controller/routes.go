@@ -19,6 +19,7 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	users := r.Group("/user", oidclogin.EnsureLogin(false))
 	users.POST("/group", c.UpdateUserGroup)
 	users.GET("/group", c.GetUserGroup)
+	users.PUT("/log", c.StoreLogs)
 
 	// ── Healthcheck ──────────────────────────────────────────────────
 	r.GET("/healthz", func(c *gin.Context) { c.JSON(200, gin.H{"status": true}) })

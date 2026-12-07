@@ -38,6 +38,7 @@ func Init(prod bool, conf *config.Config) *DBConnector {
 	db.AutoMigrate(&User{})
 	db.AutoMigrate(&ResponseSet{})
 	db.AutoMigrate(&QuestionAnswer{})
+	db.AutoMigrate(&LogEvent{})
 
 	return &DBConnector{
 		DB:     db,
