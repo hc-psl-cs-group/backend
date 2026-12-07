@@ -24,7 +24,7 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	auth.POST("/login", c.LoginUser)
 	auth.POST("/signup", c.SignupUser)
 	auth.GET("/logout", c.LogoutUser)
-	auth.GET("/check", c.CheckUserLogin)
+	auth.GET("/check", util.AuthCheck, c.CheckUserLogin)
 
 	// ── Healthcheck ──────────────────────────────────────────────────
 	r.GET("/healthz", func(c *gin.Context) { c.JSON(200, gin.H{"status": true}) })

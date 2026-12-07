@@ -9,6 +9,7 @@ import (
 func (db *DBConnector) GetUserByUsername(username string) (User, error) {
 	return gorm.G[User](db.DB).Where("username = ?", username).First(context.Background())
 }
+
 func (db *DBConnector) GetUser(uid uint) (User, bool) {
 	user, err := gorm.G[User](db.DB).Where("id = ?", uid).First(context.Background())
 	if err != nil {

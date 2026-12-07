@@ -68,6 +68,7 @@ func (m *Controller) GetUserGroup(c *gin.Context) {
 
 	user, ok := m.db.GetUser(uid)
 	if ok {
+		c.Writer.Header().Set("Cache-Control", "no-cache")
 		c.JSON(200, UserGroupRequest{
 			GroupID: user.Group,
 		})
