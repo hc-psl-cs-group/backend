@@ -6,8 +6,8 @@ import (
 )
 
 type UserLoginOrSignupRequest struct {
-	Username string `json:"username"`
-	Pass     string `json:"pass"`
+	Username string `json:"username" validate:"required" binding:"required,printascii,min=4,max=128"`
+	Pass     string `json:"pass" validate:"required" binding:"required,printascii,min=4,max=128"`
 }
 
 // Request handler to login a user
