@@ -32,6 +32,7 @@ func (db *DBConnector) CreateUser(username string, pass string) (uint, bool) {
 	if exists != nil {
 		user = User{
 			Username: username,
+			Pass:     pass,
 			Group:    "",
 		}
 		u := User{}

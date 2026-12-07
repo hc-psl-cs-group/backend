@@ -82,7 +82,7 @@ func main() {
 	db := model.Init(prod, &conf)
 
 	// Routes
-	c := controller.NewController(db)
+	c := controller.NewController(db, &conf)
 
 	if conf.TestingMode {
 		r.GET("/", func(c *gin.Context) {

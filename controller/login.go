@@ -86,7 +86,8 @@ func (m *Controller) SignupUser(c *gin.Context) {
 func (m *Controller) LogoutUser(c *gin.Context) {
 	ses := sessions.Default(c)
 	ses.Clear()
-	c.JSON(204, nil)
+	ses.Save()
+	c.Redirect(307, m.config.Urls.DefaultRedirect)
 }
 
 // Request handler to logout current user
@@ -99,7 +100,5 @@ func (m *Controller) LogoutUser(c *gin.Context) {
 // @Failure		401	{object}		nil
 // @Router		/auth/v2/check [get]
 func (m *Controller) CheckUserLogin(c *gin.Context) {
-	ses := sessions.Default(c)
-	ses.Clear()
 	c.JSON(201, nil)
 }
