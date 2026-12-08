@@ -322,10 +322,14 @@ const docTemplate = `{
             ],
             "properties": {
                 "pass": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 128,
+                    "minLength": 4
                 },
                 "username": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 128,
+                    "minLength": 4
                 }
             }
         },

@@ -35,8 +35,11 @@ func (db *DBConnector) CreateUser(username string, pass string) (uint, bool) {
 			Pass:     pass,
 			Group:    "",
 		}
-		u := User{}
-		db.DB.Save(&user).First(&u)
+		db.DB.Save(&user)
+		u, err := db.GetUserByUsername(username)
+		if err != nil {
+			return 0, false
+		}
 		return u.ID, true
 	} else {
 		return 0, false
