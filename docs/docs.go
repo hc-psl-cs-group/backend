@@ -150,6 +150,38 @@ const docTemplate = `{
                 }
             }
         },
+        "/responses/get": {
+            "get": {
+                "description": "Returns the responses of the user",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "responses"
+                ],
+                "summary": "Get the user's responses",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.ResponseSet"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/httputil.HTTPError"
+                        }
+                    }
+                }
+            }
+        },
         "/responses/record": {
             "put": {
                 "description": "Creates a new response for to a questionnaire for the current user",
@@ -371,6 +403,21 @@ const docTemplate = `{
                 }
             }
         },
+        "model.QuestionAnswer": {
+            "type": "object",
+            "required": [
+                "answer",
+                "questionId"
+            ],
+            "properties": {
+                "answer": {
+                    "type": "string"
+                },
+                "questionId": {
+                    "type": "string"
+                }
+            }
+        },
         "model.RecordResponseRequest": {
             "type": "object",
             "required": [
@@ -389,6 +436,28 @@ const docTemplate = `{
                     "maxLength": 50,
                     "minLength": 3,
                     "example": "my-id"
+                }
+            }
+        },
+        "model.ResponseSet": {
+            "type": "object",
+            "required": [
+                "answers",
+                "createdAt",
+                "questionSet"
+            ],
+            "properties": {
+                "answers": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.QuestionAnswer"
+                    }
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "questionSet": {
+                    "type": "string"
                 }
             }
         }

@@ -12,18 +12,18 @@ type RecordResponseRequest struct {
 }
 
 type ResponseSet struct {
-	ID            uint `gorm:"primaryKey"`
-	UserID        uint
-	QuestionSetID string
-	CreatedAt     time.Time
-	Answers       []QuestionAnswer
+	ID            uint             `gorm:"primaryKey" json:"-"`
+	UserID        uint             `json:"-"`
+	QuestionSetID string           `json:"questionSet"`
+	CreatedAt     time.Time        `json:"createdAt"`
+	Answers       []QuestionAnswer `json:"answers"`
 }
 
 type QuestionAnswer struct {
-	ID            uint `gorm:"primaryKey"`
-	ResponseSetID uint
-	QuestionID    string
-	Answer        string
+	ID            uint   `gorm:"primaryKey" json:"-"`
+	ResponseSetID uint   `json:"-"`
+	QuestionID    string `json:"questionId"`
+	Answer        string `json:"answer"`
 }
 
 func (c *DBConnector) RecordResponse(req RecordResponseRequest, userid uint) (uint, bool) {
@@ -46,4 +46,8 @@ func (c *DBConnector) RecordResponse(req RecordResponseRequest, userid uint) (ui
 		return 0, false
 	}
 	return responseSet.ID, true
+}
+
+func (c *DBConnector) GetResponses(userid uint) ([]ResponseSet, error) {
+	return gorm.G[ResponseSet](c.DB).Where("user_id = ?", userid).Preload("Users", nil).Find(ctx)
 }

@@ -14,6 +14,7 @@ func (c *Controller) AddRoutes(r *gin.Engine) {
 	// Assets
 	responses := r.Group("/responses", util.AuthCheck)
 	responses.PUT("/record", c.RecordResponse)
+	responses.GET("/get", c.GetResponses)
 
 	users := r.Group("/user", util.AuthCheck)
 	users.POST("/group", c.UpdateUserGroup)

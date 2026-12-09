@@ -45,3 +45,30 @@ func (m *Controller) RecordResponse(c *gin.Context) {
 		c.Abort()
 	}
 }
+
+// Request handler to get the responses to questionnaire
+//
+// @Summary 	Get the user's responses
+// @Description	Returns the responses of the user
+// @Tags		responses
+// @Produce		json
+// @Success		200	{object}		model.ResponseSet
+// @Failure 	400 {object} 		nil
+// @Failure		401	{object}		nil
+// @Failure		500	{object}		httputil.HTTPError
+// @Router		/responses/get [get]
+func (m *Controller) GetResponses(c *gin.Context) {
+	uid, ok := sessions.Default(c).Get("userid").(uint)
+	if !ok {
+		c.AbortWithStatus(401)
+		return
+	}
+
+	responses, err := m.db.GetResponses(uid)
+	if err == nil {
+		c.JSON(200, responses)
+	} else {
+		httputil.NewError(c, 500, errors.New("ERR_GET_USER_ANSWERS"))
+		c.Abort()
+	}
+}
