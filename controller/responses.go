@@ -52,6 +52,7 @@ func (m *Controller) RecordResponse(c *gin.Context) {
 // @Description	Returns the responses of the user
 // @Tags		responses
 // @Produce		json
+// @Param 		includeAnswers query bool false "Set this to true if should also return the answers"
 // @Success		200	{object}		model.ResponseSet
 // @Failure 	400 {object} 		nil
 // @Failure		401	{object}		nil
@@ -64,7 +65,9 @@ func (m *Controller) GetResponses(c *gin.Context) {
 		return
 	}
 
-	responses, err := m.db.GetResponses(uid)
+	alsoGetAnswers := c.Query("includeAnswers") == "true"
+
+	responses, err := m.db.GetResponses(uid, alsoGetAnswers)
 	if err == nil {
 		c.JSON(200, responses)
 	} else {
