@@ -16,7 +16,7 @@ type ResponseSet struct {
 	UserID        uint             `json:"-"`
 	QuestionSetID string           `json:"questionSet"`
 	CreatedAt     time.Time        `json:"createdAt"`
-	Answers       []QuestionAnswer `json:"answers"`
+	Answers       []QuestionAnswer `json:"answers,omitempty" validate:"optional"`
 }
 
 type QuestionAnswer struct {
@@ -48,6 +48,10 @@ func (c *DBConnector) RecordResponse(req RecordResponseRequest, userid uint) (ui
 	return responseSet.ID, true
 }
 
-func (c *DBConnector) GetResponses(userid uint) ([]ResponseSet, error) {
-	return gorm.G[ResponseSet](c.DB).Where("user_id = ?", userid).Preload("Users", nil).Find(ctx)
+func (c *DBConnector) GetResponses(userid uint, withAnswers bool) ([]ResponseSet, error) {
+	tx := gorm.G[ResponseSet](c.DB).Where("user_id = ?", userid)
+	if withAnswers {
+		tx.Preload("Answers", nil)
+	}
+	return tx.Find(ctx)
 }
